@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>personality</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<style>
+    body {
+    background: #254A45;
+    font-family: "Inter", sans-serif;
+    color: #E8ECEB;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    } 
+
+
+    .form-container {
+        display: flex;
+        justify-content: center;
+        
+        padding: 40px 20px;
+    }
+
+
+    .form-card {
+        background: #2E5A56;
+        padding: 30px 35px;
+        width: 650px;
+        height: 600px;
+        border-radius: 22px;
+        box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
+    }
+
+
+    .form-title {
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 25px;
+        color: #000000;
+    }
+
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #DDE5E3;
+    }
+
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        background: #1B3C38;
+        border: none;
+        border-radius: 12px;
+        color: #E8ECEB;
+        font-size: 15px;
+        outline: none;
+    }
+
+
+    .predict-btn {
+        width: 100%;
+        margin-top: 25px;
+        background: #1B3C38;
+
+        padding: 14px 0;
+        border-radius: 16px;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+        transition: 0.3s ease;
+    }
+
+    .predict-btn:hover {
+        background: #254A45;
+        transform: translateY(-2px);
+    }
+
+
+    .summary-container {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .summary-card {
+        background: #2E5A56;
+        padding: 30px 35px;
+        width: 650px;
+        border-radius: 22px;
+        box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
+        height: 600px;
+        font-family: "Inter", sans-serif;
+    }
+
+    .summary-title {
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #000000;
+    }
+
+    .sub-title {
+        margin-top: 25px;
+        font-size: 20px;
+        color: #000000;
+    }
+
+    .summary-text {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-top: 10px;
+    }
+
+    .feature-list {
+        margin-top: 10px;
+        list-style: disc;
+        padding-left: 20px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    strong{
+        color: #000000;
+    }
+
+</style>
+
+</head>
+
+
+<body class="bg-secondary p-2">
+    <div class="summary-container">
+
+            <div class="summary-card">
+
+                <h2 class="summary-title">Quick Summary</h2>
+
+                <p class="summary-text">
+                    The Personality Check predicts whether someone is an 
+                    <strong>introvert</strong> or <strong>extrovert</strong> based on 
+                    their daily behavior and social habits.
+                </p>
+
+                <h3 class="sub-title">Introvert</h3>
+                <p class="summary-text">
+                    Introverts prefer quiet environments, enjoy spending time alone 
+                    and may feel mentally drained after long social interactions. They 
+                    often value deep meaningful relationships.
+                </p>
+
+                <h3 class="sub-title">Extrovert</h3>
+                <p class="summary-text">
+                    Extroverts feel energized by social interactions, enjoy attending 
+                    events and tend to have larger friend groups. They are expressive, 
+                    outgoing and socially comfortable.
+                </p>
+
+                <h3 class="sub-title">Features Used</h3>
+                <ul class="feature-list">
+                    <li>Time_spent_Alone</li>
+                    <li>Stage_fear</li>
+                    <li>Social_event_attendance</li>
+                    <li>Going_outside</li>
+                    <li>Drained_after_socializing</li>
+                    <li>Friends_circle_size</li>
+                    <li>Post_frequency</li>
+                </ul>
+
+            </div>
+
+    </div>
+
+
+
+
+
+
+    <div>
+        <div class="form-container">
+
+            <div class="form-card">
+
+                <h2 class="form-title">Personality Check</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Time Spent Alone</label>
+                            <input type="number" name="Time_spent_Alone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Stage Fear</label>
+                            <select name="Stage_fear" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Social Event Attendance</label>
+                            <input type="number" name="Social_event_attendance" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Going Outside</label>
+                            <input type="number" name="Going_outside" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Drained After Socializing</label>
+                            <select name="Drained_after_socializing" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Friends Circle Size</label>
+                            <input type="number" name="Friends_circle_size" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Post Frequency</label>
+                            <input type="number" name="Post_frequency" required>
+                        </div>
+
+                    </div>
+
+                    <button class="predict-btn">Predict</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} text-center mt-4 fs-5 fw-semibold">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        setTimeout(function() {
+            let alertBox = document.querySelector(".alert");
+            if (alertBox) {
+                alertBox.style.transition = "opacity 0.6s ease";
+                alertBox.style.opacity = "0";
+
+                // Remove it from the layout after fade
+                setTimeout(() => alertBox.style.display = "none", 600);
+            }
+        }, 4000); // 4000 ms = 4 seconds
+    </script>
+
+</body>
+

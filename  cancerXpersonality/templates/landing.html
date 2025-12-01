@@ -1,0 +1,171 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction App Template</title>
+    <link rel="stylesheet" href="style.css" />
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #254A45;
+            font-family: "Inter", sans-serif;
+            color: #E8ECEB;
+        }
+
+
+        .container {
+            display: flex;
+            gap: 30px;
+            padding: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+
+        .card {
+            background: #2E5A56;
+            border-radius: 22px;
+            padding: 25px;
+            width: 450px;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+
+        .image-box {
+            width: 100%;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(
+                to bottom right,
+                #c8a046 0%,
+                #8a6225 100%
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .info-box {
+            background: #1B3C38;
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 14px;
+            line-height: 1.45;
+            color: #DDE5E3;
+        }
+
+
+        @media (max-width: 980px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 90%;
+            }
+        }
+        .top-header {
+            margin-top: 40px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .custom-btn {
+            display: inline-block;
+            background: #2E5A56;
+            color: #E8ECEB;
+            padding: 14px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 16px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+            transition: 0.3s ease;
+        }
+
+        .custom-btn:hover {
+            background: #254A45;
+            transform: translateY(-2px);
+        }
+
+        .top-header {
+            background: #2E5A56;
+            color: #E8ECEB;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 30px;
+            border-radius: 11px;
+            margin: 30px auto;
+            width: 50;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
+            font-weight: 600;
+        }
+
+        .right-card {
+
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-header">Machine Learning Project</div>
+<div class="container">
+
+
+    <div class="card left-card">
+
+        <div class="image-box">
+            <img src="{% static 'media/personality_img.png' %}" alt="Personality Graphic">
+        </div>
+    
+        <a href="{% url 'personality_home' %}" class="custom-btn">Personality Prediction App</a>
+
+        <div class="info-box">
+            Predicts introvert or extrovert traits by analyzing social habits, including time alone, 
+            stage fear, event attendance, outdoor activity, social energy, friend circle size and posting frequency.
+        </div>
+
+    </div>
+
+
+    <div class="card right-card">
+
+        <div class="image-box">
+            <img src="{% static 'media/cancer.PNG' %}" alt="Personality Graphic">
+        </div>
+
+        <a href="{% url 'cancer_home' %}" class="custom-btn">Cancer Prediction App</a>
+
+
+        <div class="info-box">
+            Predicts whether a tumor is benign or malignant using key medical features, 
+            analyzing cell shape, size, texture and structural patterns 
+            to determine cancer severity and guide early diagnostic decisions.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
